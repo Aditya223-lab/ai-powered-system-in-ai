@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Alerts &middot; Cyber Monitor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Alerts</h1>
+    <div class="filters">
+        <a href="{{ url_for('dashboard.alerts_page') }}"
+           class="chip {% if not active_severity %}chip-active{% endif %}">All</a>
+        {% for sev in ['high', 'medium', 'low'] %}
+        <a href="{{ url_for('dashboard.alerts_page', severity=sev) }}"
+           class="chip severity-{{ sev }} {% if active_severity == sev %}chip-active{% endif %}">{{ sev }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if alerts %}
+<table class="table">
+    <thead><tr><th>Time</th><th>Severity</th><th>Rule</th><th>Title</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for a in alerts %}
+        <tr>
+            <td class="mono">{{ a.timestamp }}</td>
+            <td><span class="pill severity-{{ a.severity }}">{{ a.severity }}</span></td>
+            <td class="mono">{{ a.rule }}</td>
+            <td>{{ a.title }}</td>
+            <td class="muted">{{ a.detail }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p class="muted">No alerts match this filter.</p>
+{% endif %}
+{% endblock %}

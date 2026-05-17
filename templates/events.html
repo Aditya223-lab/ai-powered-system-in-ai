@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Events &middot; Cyber Monitor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Events</h1>
+    <div class="filters">
+        <a href="{{ url_for('dashboard.events_page') }}"
+           class="chip {% if not active_source %}chip-active{% endif %}">All</a>
+        {% for src in ['process', 'network', 'file', 'auth', 'scheduler'] %}
+        <a href="{{ url_for('dashboard.events_page', source=src) }}"
+           class="chip {% if active_source == src %}chip-active{% endif %}">{{ src }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if events %}
+<table class="table">
+    <thead><tr><th>Time</th><th>Source</th><th>Kind</th><th>Summary</th></tr></thead>
+    <tbody>
+    {% for e in events %}
+        <tr>
+            <td class="mono">{{ e.timestamp }}</td>
+            <td><span class="pill">{{ e.source }}</span></td>
+            <td class="mono">{{ e.kind }}</td>
+            <td>{{ e.summary }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p class="muted">No events match this filter.</p>
+{% endif %}
+{% endblock %}

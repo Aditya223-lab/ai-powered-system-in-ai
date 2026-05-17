@@ -1,0 +1,204 @@
+:root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1f262d;
+    --border: #2a3138;
+    --text: #d7dde3;
+    --muted: #8b95a1;
+    --accent: #4cc2ff;
+    --high: #ff5d6c;
+    --medium: #ffb547;
+    --low: #5bd6a1;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mono, .small {
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+}
+.small { font-size: 12px; }
+.muted { color: var(--muted); }
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #0e1116;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.nav a {
+    color: var(--muted);
+    margin-left: 18px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.nav a:hover { color: var(--text); }
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+.hero { margin-bottom: 24px; }
+.hero h1 { margin: 0 0 6px; font-size: 24px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.severity-high { border-left: 4px solid var(--high); }
+.severity-medium { border-left: 4px solid var(--medium); }
+.severity-low { border-left: 4px solid var(--low); }
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 980px) {
+    .split { grid-template-columns: 1fr; }
+}
+
+h2 {
+    font-size: 16px;
+    margin: 0 0 12px;
+    color: var(--text);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    text-align: left;
+    background: var(--panel-2);
+    padding: 10px 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover { background: var(--panel-2); }
+
+.pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+}
+
+.pill.severity-high { color: var(--high); border-color: var(--high); }
+.pill.severity-medium { color: var(--medium); border-color: var(--medium); }
+.pill.severity-low { color: var(--low); border-color: var(--low); }
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.chip:hover { color: var(--text); }
+.chip-active { background: var(--accent); color: var(--bg) !important; border-color: var(--accent); }
+
+.chip.severity-high { border-color: var(--high); color: var(--high); }
+.chip.severity-medium { border-color: var(--medium); color: var(--medium); }
+.chip.severity-low { border-color: var(--low); color: var(--low); }
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}

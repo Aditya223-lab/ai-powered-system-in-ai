@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Overview &middot; Cyber Monitor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Overview</h1>
+    <p class="muted">Live security telemetry from this host. Page auto-refreshes every 15 seconds.</p>
+</section>
+
+<section class="grid">
+    <div class="card severity-high">
+        <div class="card-label">High severity</div>
+        <div class="card-value">{{ alert_counts.get('high', 0) }}</div>
+    </div>
+    <div class="card severity-medium">
+        <div class="card-label">Medium severity</div>
+        <div class="card-value">{{ alert_counts.get('medium', 0) }}</div>
+    </div>
+    <div class="card severity-low">
+        <div class="card-label">Low severity</div>
+        <div class="card-value">{{ alert_counts.get('low', 0) }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label">Total events</div>
+        <div class="card-value">{{ event_counts.values() | sum }}</div>
+    </div>
+</section>
+
+<section class="split">
+    <div>
+        <h2>Recent alerts</h2>
+        {% if recent_alerts %}
+        <table class="table">
+            <thead><tr><th>Time</th><th>Severity</th><th>Rule</th><th>Title</th></tr></thead>
+            <tbody>
+            {% for a in recent_alerts %}
+                <tr>
+                    <td class="mono">{{ a.timestamp }}</td>
+                    <td><span class="pill severity-{{ a.severity }}">{{ a.severity }}</span></td>
+                    <td class="mono">{{ a.rule }}</td>
+                    <td>{{ a.title }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="muted">No alerts yet. The scheduler needs a minute or two to collect baseline data.</p>
+        {% endif %}
+    </div>
+    <div>
+        <h2>Recent events</h2>
+        {% if recent_events %}
+        <table class="table">
+            <thead><tr><th>Time</th><th>Source</th><th>Kind</th><th>Summary</th></tr></thead>
+            <tbody>
+            {% for e in recent_events %}
+                <tr>
+                    <td class="mono">{{ e.timestamp }}</td>
+                    <td><span class="pill">{{ e.source }}</span></td>
+                    <td class="mono">{{ e.kind }}</td>
+                    <td>{{ e.summary }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="muted">Collector hasn't produced events yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Processes &middot; Cyber Monitor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Processes</h1>
+    <p class="muted">Live snapshot &mdash; {{ processes | length }} processes.</p>
+</section>
+
+<table class="table">
+    <thead>
+    <tr><th>PID</th><th>Name</th><th>User</th><th>Executable</th><th>Command line</th></tr>
+    </thead>
+    <tbody>
+    {% for p in processes %}
+        <tr>
+            <td class="mono">{{ p.pid }}</td>
+            <td>{{ p.name }}</td>
+            <td class="muted">{{ p.username }}</td>
+            <td class="mono small">{{ p.exe }}</td>
+            <td class="mono small">{{ p.cmdline[:160] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

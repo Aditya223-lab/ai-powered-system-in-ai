@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Connections &middot; Cyber Monitor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Connections</h1>
+    <p class="muted">Live network snapshot &mdash; {{ connections | length }} connections.</p>
+</section>
+
+<table class="table">
+    <thead>
+    <tr><th>Proto</th><th>Local</th><th>Remote</th><th>Status</th><th>PID</th><th>Process</th></tr>
+    </thead>
+    <tbody>
+    {% for c in connections %}
+        <tr>
+            <td class="mono">{{ c.type }}/{{ c.family }}</td>
+            <td class="mono">{{ c.laddr }}</td>
+            <td class="mono">{{ c.raddr }}</td>
+            <td><span class="pill">{{ c.status }}</span></td>
+            <td class="mono">{{ c.pid }}</td>
+            <td>{{ c.process }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
